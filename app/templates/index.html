@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Accounting Copilot Local</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f8fafc; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+    h1 { margin-top: 0; }
+    code { background: #eef2ff; padding: 2px 6px; border-radius: 6px; }
+    ul { margin: 8px 0 0 18px; }
+  </style>
+</head>
+<body>
+  <h1>Accounting Copilot Local</h1>
+  <p>Plataforma local para multi-cuentas, conciliaciones (incluyendo payroll tax y 941), y conectores de sistemas contables.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Conectores configurables</h2>
+      <ul>
+        {% for c in connectors %}
+          <li><strong>{{ c.name }}</strong> — {{ c.category }}</li>
+        {% endfor %}
+      </ul>
+      <p>API: <code>GET /connectors</code></p>
+    </div>
+
+    <div class="card">
+      <h2>Gestión multi-cuenta</h2>
+      <p>Puedes crear hasta N cuentas de clientes (ej. 7 o más) y operarlas en paralelo con <code>/accounts</code>.</p>
+      <p>Cuentas creadas en memoria: <strong>{{ accounts | length }}</strong></p>
+    </div>
+
+    <div class="card">
+      <h2>Documentos</h2>
+      <p>Sube Excel, PDF o scanner por cuenta:</p>
+      <code>POST /accounts/{account_id}/documents</code>
+    </div>
+
+    <div class="card">
+      <h2>Reconciliaciones</h2>
+      <p>Ejecuta:</p>
+      <code>POST /reconciliation</code>
+      <ul>
+        <li>bank</li>
+        <li>ap / ar</li>
+        <li>payroll_tax</li>
+        <li>irs_941</li>
+        <li>month_end_close</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
